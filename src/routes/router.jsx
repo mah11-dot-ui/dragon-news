@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import HomeLayout from "../layouts/HomeLayout";
 import CategoryNews from "../pages/CategoryNews";
+import Auth_Layout from "../layouts/Auth_Layout";
 
 const router = createBrowserRouter([
   {
@@ -27,7 +28,17 @@ const router = createBrowserRouter([
   },
   {
     path: "auth",
-    element: <h1>Login</h1>,
+    element: <Auth_Layout></Auth_Layout>,
+    children: [
+      {
+        path: "/auth/login",
+        element: <h1>Login</h1>,
+      },
+      {
+        path: "/auth/register",
+        element: <h1>Register</h1>,
+      },
+    ],
   },
   {
     path: "*",
